@@ -1,0 +1,10 @@
+{"properties": [
+	{
+		"name": "teratail.base-url",
+		"type": "java.lang.String"
+	},
+	{
+		"name": "teratail.access-token",
+		"type": "java.lang.String"
+	}
+]}

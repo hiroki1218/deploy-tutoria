@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--/*
+	thから始まる属性はHTMLの仕様では許可されていない。
+	そのため、htmlタグにxmlns:th属性を追加して、IDLが警告を出さないようにしている。
+ */-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>質問一覧</title>
+</head>
+<body>
+	<h1>質問一覧</h1>
+	<!--/* ログアウトボタンをクリックした際に /logout に対してPOSTメソッドでHTTPリクエストするためのフォーム。 */-->
+	<form method="post" th:action="@{/logout}">
+		<button type="submit">ログアウト</button>
+	</form>
+
+	<!--/* 作成画面へ遷移するためのリンク。 */-->
+	<!--/* 変数questionsが空の場合にレンダリングする。 */-->
+	<p th:if="${questions.isEmpty()}">質問はありません。</p>
+	<table>
+		<thead>
+			<tr>
+				<th scope="col">ID</th>
+				<th scope="col">タイトル</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!--/* 変数tasksの0番目から最後まで取得した要素を変数taskに代入する。 */-->
+			<!--/* 変数taskの値をthタグとtdタグのボディとしてレンダリングする。 */-->
+			<tr th:each="question : ${questions}">
+				<th scope="row" th:text="${question.getQuestionId()}"></th>
+				<td >
+					<!-- 詳細画面へ遷移するためのリンク。 -->
+					<a th:href="@{https://teratail.com/questions/{id}(id=${question.getQuestionId()})}" th:text="${question.getQuestionTitle()}"></a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
